@@ -6,19 +6,25 @@
         xmlns:local="clr-namespace:WpfApp1"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
+
     <Grid Margin="10">
-        
+
+        <!-- Делим сетку на 2 строки: верхняя подстраивается под размер кнопки (Auto), нижняя занимает всё оставшееся место (*) -->
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        <!-- Кнопка в строке 0 (по умолчанию). Click="BtnStart_Click" привязывает обработчик нажатия из MainWindow.xaml.cs -->
         <Button Content="Запустить оба потока" 
                 Padding="10" 
                 Margin="0,0,0,10" 
                 FontSize="14" 
                 Click="BtnStart_Click"/>
 
+        <!-- Текстовое поле для вывода логов во второй строке (Grid.Row="1").
+             x:Name="LogTextBox" даёт имя, чтобы обращаться к полю из C#-кода.
+             IsReadOnly="True" запрещает пользователю редактировать текст вручную. -->
         <TextBox x:Name="LogTextBox" 
                  Grid.Row="1" 
                  IsReadOnly="True" 
