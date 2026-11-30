@@ -34,7 +34,7 @@ namespace WpfApp1
             LogTextBox.Clear();
             Log("[Главный поток] Старт приложения и запуск потоков.");
 
-            // Создаём два отдельных фоновых потока, чтобы интерфейс окна не «зависал» во время ожидания
+            // Создаем два отдельных фоновых потока, чтобы интерфейс окна не «зависал» во время ожидания
             Thread thread1 = new Thread(RunNotepadTask);
             Thread thread2 = new Thread(RunCmdTask);
 
@@ -44,10 +44,10 @@ namespace WpfApp1
         }
 
         // Метод для безопасного вывода логов из любого потока в ваш LogTextBox.
-        // В WPF менять элементы интерфейса (TextBox) разрешено ТОЛЬКО из главного (UI) потока.
+        // В WPF менять элементы интерфейса (TextBox) разрешено только из главного (UI) потока.
         private void Log(string message)
         {
-            // CheckAccess() возвращает false, если метод вызван НЕ из главного потока UI
+            // CheckAccess() возвращает false, если метод вызван не из главного потока UI
             if (!Dispatcher.CheckAccess())
             {
                 // Передаём вызов Log(message) в очередь главного потока через Dispatcher и выходим
@@ -89,8 +89,6 @@ namespace WpfApp1
                     Log("[Поток 1] Ожидание завершения Notepad...");
 
                     // Находим запущенный процесс по имени "Notepad" и завершаем его (Kill).
-                    // Примечание: в новых версиях Windows 11 notepad.exe может запускаться как дочерний процесс,
-                    // поэтому ищут реальный процесс по имени, а не закрывают стартовый объект process напрямую.
                     var realProcess = Process.GetProcessesByName("Notepad")[0];
                     realProcess.Kill();
 
@@ -105,7 +103,7 @@ namespace WpfApp1
             Log("[Поток 1] Завершение работы потока.");
         }
 
-        // Задача для Потока 2: скрытый запуск cmd.exe с командой dir и чтение её вывода
+        // Задача для Потока 2: скрытый запуск cmd.exe с командой dir и чтение ее вывода
         private void RunCmdTask()
         {
             Log("[Поток 2] Запуск потока.");
@@ -119,7 +117,7 @@ namespace WpfApp1
                     Arguments = "/c dir",                      // /c — выполнить команду dir и сразу закрыть cmd
                     RedirectStandardOutput = true,             // Перенаправляем текстовый вывод команды в нашу программу
                     UseShellExecute = false,                   // Для перенаправления ввода/вывода должно быть false
-                    CreateNoWindow = true,                     // Не показывать чёрное окно консоли пользователю
+                    CreateNoWindow = true,                     // Не показывать черное окно консоли пользователю
                     StandardOutputEncoding = Encoding.GetEncoding(866) // Кодировка CP866 для корректной кириллицы из cmd
                 };
 
@@ -129,7 +127,7 @@ namespace WpfApp1
                     {
                         // Считываем весь результат работы команды dir из перенаправленного потока вывода
                         string result = cmdProcess.StandardOutput.ReadToEnd();
-                        // Ждём полного завершения процесса cmd.exe
+                        // Ждем полного завершения процесса cmd.exe
                         cmdProcess.WaitForExit();
 
                         Log("[Поток 2] Результаты выполнения команды dir:");
